@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.review/
+.vercel/
+*.zip
+*.mp4
+*.m4a
+.env*
+For Simar.html
+Simar*.html
+!public/cinema.mp4

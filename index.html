@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="robots" content="noindex,nofollow,noarchive,noimageindex" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#000000" />
+    <title>A Little Universe for Simar</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23ffc0da' d='M20 0 Q21 19 38 20 Q21 21 20 40 Q19 21 2 20 Q19 19 20 0'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol viewBox="0 0 24 24" id="play">
+        <path
+          d="M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z"
+          fill="currentColor"
+          stroke="none"
+        />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="pause"><path d="M8 5v14M16 5v14" stroke-width="3" /></symbol>
+      <symbol viewBox="0 0 24 24" id="sound">
+        <path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6M19 6q6 6 0 12" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="mute">
+        <path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6M22 9l-6 6" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="again"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6" /></symbol>
+      <symbol viewBox="0 0 24 24" id="expand">
+        <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="shrink">
+        <path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5" />
+      </symbol>
+    </svg>
+    <main>
+      <video id="music" preload="metadata" src="/cinema.mp4" playsinline disablepictureinpicture aria-hidden="true"></video>
+      <canvas id="kinetic" width="800" height="1740" aria-hidden="true"></canvas>
+      <canvas id="sky" aria-hidden="true"></canvas>
+      <canvas id="art" aria-hidden="true"></canvas>
+      <section id="welcome" class="copy">
+        <h1><i>Simar,</i> I made something for you.</h1>
+        <p>Something words couldn't quite explain.</p>
+        <button id="begin" disabled>
+          <svg><use href="#play" /></svg>Experience it
+        </button>
+        <small
+          ><svg viewBox="0 0 24 24">
+            <path
+              d="M3 15v-3a9 9 0 0 1 18 0v3M3 14a2 2 0 0 1 2-2h2v8H5a2 2 0 0 1-2-2zM21 14a2 2 0 0 0-2-2h-2v8h2a2 2 0 0 0 2-2z"
+            /></svg
+          >Headphones recommended</small
+        >
+      </section>
+      <div id="reveal-name" hidden>Simar</div>
+      <div id="lyrics" lang="hi-Latn" aria-live="off"></div>
+      <section id="letter" class="copy" hidden>
+        <p>
+          Some feelings are difficult to put into words,<br />
+          so I tried turning mine into something beautiful.
+        </p>
+        <p>I didn't make this to ask you for anything.</p>
+        <p>I just wanted to give you a little moment of happiness.</p>
+        <p>Because you deserve beautiful things.</p>
+        <p><i>Just for you, Simar.</i></p>
+        <p class="signature">— Vansh</p>
+        <button class="replay">
+          <svg><use href="#again" /></svg>Replay
+        </button>
+      </section>
+      <button id="leave" aria-label="Exit fullscreen" hidden>
+        <svg><use href="#shrink" /></svg>
+      </button>
+      <button id="motion" aria-label="Reduce motion" title="Reduce motion" aria-pressed="false">
+        <svg viewBox="0 0 24 24">
+          <path d="M2 12q2.5-11 5 0t5 0 5 0 5 0M2 17q2.5-11 5 0t5 0 5 0 5 0" />
+        </svg>
+      </button>
+      <nav id="controls" aria-label="Music controls" hidden>
+        <button id="toggle" aria-label="Pause">
+          <svg><use href="#pause" /></svg>
+        </button>
+        <button class="replay" aria-label="Restart">
+          <svg><use href="#again" /></svg>
+        </button>
+        <time id="elapsed">0:00</time>
+        <input id="seek" type="range" min="0" max="199" step=".05" value="0" aria-label="Seek" />
+        <time id="duration">3:19</time>
+        <button id="volume" aria-label="Mute">
+          <svg><use href="#sound" /></svg>
+        </button>
+        <button id="full" aria-label="Exit fullscreen">
+          <svg><use href="#shrink" /></svg>
+        </button>
+      </nav>
+      <p role="alert" id="warning" hidden></p>
+
+      <noscript>This experience needs JavaScript to play.</noscript>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

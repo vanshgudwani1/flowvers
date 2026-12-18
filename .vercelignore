@@ -1,0 +1,8 @@
+.review
+dist
+For Simar.html
+*.zip
+Simar*.mp4
+Simar*.html
+node_modules
+.git
