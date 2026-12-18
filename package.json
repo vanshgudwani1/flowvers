@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "predev": "node scripts/film-media.mjs",
+    "prebuild": "node scripts/film-media.mjs",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "node scripts/timeline-test.mjs",

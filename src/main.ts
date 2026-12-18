@@ -9,7 +9,7 @@ import { Sound } from './sound'
 
 const byId = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T
 const titles = byId<HTMLCanvasElement>('kinetic').getContext('2d')!
-titles.scale(2, 2)
+
 const original = new URLSearchParams(location.search).get('script') === 'original'
 const audio = byId<HTMLVideoElement>('music'),
   sound = new Sound(audio)
@@ -71,8 +71,17 @@ let origin = performance.now() / 1000,
   lastDraw = 0,
   quality = 1,
   frame = 0
-audio.onerror = missing
-if (audio.error) missing()
+const fallback = '/cinema.mp4'
+function recoverVideo() {
+  if (audio.getAttribute('src') !== '/cinema-4k.mp4') return missing()
+  const resume = mode === 'song' && !audio.paused
+  const position = audio.currentTime
+  audio.src = fallback
+  if (position) audio.currentTime = position
+  if (resume) sound.activate().catch(missing)
+}
+audio.onerror = recoverVideo
+if (audio.error) recoverVideo()
 let view: View = { x: 0, y: 0, w: 0, h: 0, dpr: 1, s: 1 }
 let pointer = [0, 0, 0],
   lastTouch = 0,
@@ -82,7 +91,15 @@ let pointer = [0, 0, 0],
 function resize() {
   const w = body.clientWidth,
     h = body.clientHeight,
-    dpr = Math.min(devicePixelRatio, quality < 0.8 ? 1.25 : 2)
+    dpr = Math.min(devicePixelRatio, quality < 0.8 ? 1.5 : 3)
+  // Match the visible film area on retina displays, including fullscreen changes.
+  const pixels = Math.min(w, h * 400 / 870) * devicePixelRatio
+  const scale = Math.min(4.6, Math.max(2, Math.ceil(pixels / 40) / 10))
+  if (titles.canvas.width !== Math.round(400 * scale) || titles.getTransform().a === 1) {
+    titles.canvas.width = Math.round(400 * scale)
+    titles.canvas.height = Math.round(870 * scale)
+    titles.setTransform(scale, 0, 0, scale, 0, 0)
+  }
   view = { ...view, w, h, dpr }
   art.resize(view)
   sky.resize(view)

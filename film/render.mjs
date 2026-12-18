@@ -13,13 +13,13 @@ try{
  await p.waitForFunction(()=>window.ready||window.failure)
  const failure=await p.evaluate(()=>window.failure);if(failure)throw Error(failure)
  await p.evaluate(()=>window.clean=true)
- const frame=async t=>Buffer.from(await p.evaluate(t=>{draw(t);return document.querySelector('canvas').toDataURL('image/jpeg',.962).split(',')[1]},t),'base64')
+ const frame=async t=>Buffer.from(await p.evaluate(t=>{draw(t);return document.querySelector('canvas').toDataURL('image/jpeg',.985).split(',')[1]},t),'base64')
  if(movie){
-   const proc=spawn('ffmpeg',['-loglevel','error','-y','-f','image2pipe','-framerate','30','-vcodec','mjpeg','-i','pipe:0','-i','public/zulfein.m4a','-c:a','copy','-c:v','libx264','-threads','4','-preset','veryfast','-crf','17','-pix_fmt','yuv420p','-movflags','+faststart','-shortest','.review/master.mp4'],{stdio:['pipe','ignore','inherit'],windowsHide:true})
+   const proc=spawn('ffmpeg',['-loglevel','error','-y','-f','image2pipe','-framerate','30','-vcodec','mjpeg','-i','pipe:0','-i','public/zulfein.m4a','-c:a','copy','-c:v','h264_nvenc','-preset','p5','-rc','constqp','-qp','12','-pix_fmt','yuv420p','-movflags','+faststart','-shortest','.review/master-4k.mp4'],{stdio:['pipe','ignore','inherit'],windowsHide:true})
    const done=once(proc,'exit')
    for(let i=0;i<5972;i++){
      if(!proc.stdin.write(await frame(i/30)))await once(proc.stdin,'drain')
-     if(i%450===0)console.log('Rendered to',i/30,'seconds')
+     if(i%300===0)console.log('Rendered to',i/30,'seconds')
    }
    proc.stdin.end()
    if((await done)[0]) throw Error('Encoding failed')

@@ -28,19 +28,24 @@ Open the local address printed by Vite. For a phone on the same trusted Wi-Fi, r
 
 ## Cinematic edition
 
-The site uses `public/cinema.mp4` with the complete soundtrack. The 640 × 1392 video and the separate 800 × 1740 lyric canvas share one playback clock and scale together to fit the screen. Edit word times in the timeline and layouts in `film/titles.ts`. Match row counts to each lyric. The movie uses the same type choreography and holds the final note for reading. Edit its note in `film/titles.ts` alongside the web note in `index.html`.
+The site plays a native 1840 × 4002 H.264 portrait film with the full soundtrack. This preserves the exact 400 × 870 framing. A separate lyric canvas follows the playback clock and the display pixel density. The earlier 640 × 1392 MP4 is retained for browsers that fail to load the high-resolution film.
 
-The included production build works without rendering. To change the camera, particles or choreography, edit `film/space.ts`, `film/journey.ts`, `film/frame.ts` and `film/details.ts`. With Chrome and FFmpeg installed and npm dependencies present, run these commands in order. Create the .review directory first if missing.
+Git contains the high-resolution film as binary parts under `media/`. Both `npm run dev` and `npm run build` automatically reassemble and verify the MP4 before Vite starts. Keep the npm build command on Vercel. Running Vite directly on a fresh clone skips this step. The Git import workflow is recommended for the larger source package.
+
+ Edit word times in the timeline and layouts in `film/titles.ts`. Match row counts to each lyric. The movie uses the same type choreography and holds the final note for reading. Edit its note in `film/titles.ts` alongside the web note in `index.html`.
+
+The included production build works without rendering. To change the camera, particles or choreography, edit `film/space.ts`, `film/journey.ts`, `film/frame.ts` and `film/details.ts`. With Chrome, an NVIDIA GPU with NVENC, FFmpeg with h264_nvenc, the source M4A and npm dependencies present, run these commands in order. Create the .review directory first if missing.
 
 ```sh
 node film/build.mjs
 node film/render.mjs --movie
-ffmpeg -y -i .review/master.mp4 -vf "scale=640:1392:flags=lanczos,setsar=1" -c:v libx264 -threads 5 -preset veryfast -crf 21 -maxrate 2650k -bufsize 4000k -g 45 -pix_fmt yuv420p -movflags +faststart -c:a copy public/cinema.mp4
 node film/letter.mjs
+node film/export.mjs
+node scripts/film-media.mjs --pack
 npm run offline
 ```
 
-The last two commands produce the titled MP4 and the self-contained HTML respectively. For lyric-only edits you can reuse the existing unlettered master when available. The 800 × 1740 finished movie is distributed separately.
+The exporter produces `Simar - 4K.mp4` with titles and the unlettered web video. The pack command prepares the web film for Git. The offline command builds the website and a self-contained HTML file. The standalone HTML embeds the full video, so use the hosted version on mobile to avoid loading the entire file up front. For lyric-only edits, reuse the master and run the lettering script followed by `node film/export.mjs --movie-only` and `npm run offline`. Only rendering needs NVENC. Normal website builds use the already-rendered media.
 
 ## Reduced motion and alternate script
 

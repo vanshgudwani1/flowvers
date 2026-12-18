@@ -14,7 +14,7 @@ ${font('Manrope','manrope-latin-800-normal','normal',800)}
 canvas{width:min(100vw,45.977dvh);height:auto}button{position:absolute;top:80%;border-radius:50px;padding:10px 32px;border:1px solid #ffd3ec;background:#180917a6;color:#ffe2ee;font:italic 24px Cormorant}
 audio{position:absolute;bottom:3%;width:min(92vw,38dvh);opacity:.74}
 [hidden]{display:none}</style>
-<canvas width=800 height=1740></canvas>
+<canvas width=1840 height=4002></canvas>
 <button id="start">Experience it</button>
 <audio hidden controls playsinline src="data:audio/mp4;base64,${read('public/zulfein.m4a').toString('base64')}"></audio>
 <script id=timing type=application/json>${JSON.stringify(score.lyrics)}</script>
